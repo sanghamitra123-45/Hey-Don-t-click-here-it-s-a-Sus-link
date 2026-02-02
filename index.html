@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Georgia', serif;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            border: 2px solid #ff4d6d;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        h1 { color: #d00000; font-size: 28px; line-height: 1.4; }
+        .hidden { display: none; }
+
+        button {
+            font-size: 18px;
+            padding: 15px 30px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        button:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(255, 77, 109, 0.3); }
+        .yes-btn { background: #ff4d6d; color: white; }
+        .no-btn { background: #f8f9fa; color: #6c757d; }
+
+        .heart-float {
+            position: absolute;
+            color: #ff4d6d;
+            animation: floatUp 4s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-float');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+
+    <div class="card">
+        <div id="step1">
+            <h1>Are you single? 😉✨</h1>
+            <button class="yes-btn" onclick="next(1, 2)">Yes</button>
+            <button class="no-btn" onclick="alert('Invalid! Please try again to click Yes 💖')">No</button>
+        </div>
+
+        <div id="step2" class="hidden">
+            <h1>Will you be mine, <br>Valentine Hero? 🦸‍♂️❤️</h1>
+            <button class="yes-btn" onclick="next(2, 3)">Yes</button>
+            <button class="yes-btn" onclick="next(2, 3)">Don't click here</button>
+        </div>
+
+        <div id="step3" class="hidden">
+            <h1>Now you are mine! 🥰😘💕✨</h1>
+            <p style="color: #ff4d6d; font-size: 20px;">Can't wait for our special day! 🌹🥂</p>
+        </div>
+    </div>
+
+    <script>
+        function next(curr, nxt) {
+            document.getElementById('step' + curr).classList.add('hidden');
+            document.getElementById('step' + nxt).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
